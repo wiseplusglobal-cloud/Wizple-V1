@@ -50,9 +50,11 @@ select set_config('request.jwt.claims',
 select is((select count(*) from public.businesses), 0::bigint, 'Bola cannot see Ada''s business');
 select is((select count(*) from public.business_members), 0::bigint, 'Bola cannot see Ada''s memberships');
 
-select is(
-  (with u as (update public.businesses set name = 'Hijacked' returning 1) select count(*) from u),
-  0::bigint, 'Bola cannot update Ada''s business');
+create temp table _bola_update as
+  with u as (update public.businesses set name = 'Hijacked' returning 1)
+  select count(*) as n from u;
+
+select is((select n from _bola_update), 0::bigint, 'Bola cannot update Ada''s business');
 
 -- Anonymous callers get nothing.
 reset role;
