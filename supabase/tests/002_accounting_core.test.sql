@@ -15,13 +15,7 @@ insert into auth.users (id, email) values
   ('33333333-3333-3333-3333-333333333333', 'staff-a@test.local'),
   ('44444444-4444-4444-4444-444444444444', 'owner-b@test.local');
 
--- If a trigger already creates profiles from auth.users, these rows are skipped.
-insert into public.profiles (id, sme_id, email, full_name) values
-  ('11111111-1111-1111-1111-111111111111', 'TEST-0001', 'owner-a@test.local', 'Owner A'),
-  ('22222222-2222-2222-2222-222222222222', 'TEST-0002', 'accountant-a@test.local', 'Accountant A'),
-  ('33333333-3333-3333-3333-333333333333', 'TEST-0003', 'staff-a@test.local', 'Staff A'),
-  ('44444444-4444-4444-4444-444444444444', 'TEST-0004', 'owner-b@test.local', 'Owner B')
-on conflict do nothing;
+-- Profiles (with valid sme_id) are created by the on_auth_user_created trigger.
 
 insert into public.businesses (id, name, created_by) values
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Test Business A', '11111111-1111-1111-1111-111111111111'),
