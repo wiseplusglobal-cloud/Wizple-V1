@@ -90,10 +90,10 @@ select lives_ok(
 
 select lives_ok(
   $$ insert into public.journal_lines (journal_id, business_id, account_id, debit_kobo, credit_kobo)
-     select 'a0000000-0000-0000-0000-000000000001', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', id, 100000, 0
+     select 'a0000000-0000-0000-0000-000000000001'::uuid, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, id, 100000::bigint, 0::bigint
        from public.accounts where business_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' and code = '1000'
      union all
-     select 'a0000000-0000-0000-0000-000000000001', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', id, 0, 100000
+     select 'a0000000-0000-0000-0000-000000000001'::uuid, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, id, 0::bigint, 100000::bigint
        from public.accounts where business_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' and code = '4000' $$,
   'accountant can add balanced lines to a draft');
 
@@ -113,10 +113,10 @@ select lives_ok(
 
 select lives_ok(
   $$ insert into public.journal_lines (journal_id, business_id, account_id, debit_kobo, credit_kobo)
-     select 'a0000000-0000-0000-0000-000000000002', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', id, 100000, 0
+     select 'a0000000-0000-0000-0000-000000000002'::uuid, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, id, 100000::bigint, 0::bigint
        from public.accounts where business_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' and code = '1000'
      union all
-     select 'a0000000-0000-0000-0000-000000000002', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', id, 0, 90000
+     select 'a0000000-0000-0000-0000-000000000002'::uuid, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, id, 0::bigint, 90000::bigint
        from public.accounts where business_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' and code = '4000' $$,
   'unbalanced lines can exist while still a draft');
 
